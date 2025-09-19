@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Pegawai</title>
+
+    <!--Font Family-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Lato', sans-serif;
+            justify-items: center;
+        }
+
+        thead {
+            background: #a0e6dc;
+        }
+
+        tfoot {
+            background: #a0e6dc;
+        }
+    </style>
+</head>
+
+<body>
+    <h3>Gaji Pegawai</h3>
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Pegawai</th>
+                <th>Umur</th>
+                <th>Jabatan</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td id="namaPegawai"></td>
+                <td id="umur"></td>
+                <td id="posisiJabatan"></td>
+                <td id="status"></td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3">Total Gaji</td>
+                <td id="totalGaji"></td>
+            </tr>
+        </tfoot>
+    </table>
+    <script>
+        // Deklarasi identitas pegawai
+        let namaPegawai = 'dodi prayodi';
+        let umur = 25;
+        let posisiJabatan = "manajer";
+        let status = "menikah";
+        let gajiPokok = 0;
+
+        // Switch case untuk membandingkan kondisi (posisi jabatan dengan jumlah gaji pokok)
+        switch (posisiJabatan) {
+            case 'Manajer':
+            case 'manajer': gajiPokok = 15000000;
+                break;
+            case 'Asisten Manajer':
+            case 'asisten manajer': gajiPokok = 10000000;
+                break;
+            case 'Staff':
+            case 'staff': gajiPokok = 5000000;
+                break;
+        }
+
+        // Kalkulasi potongan gaji pokok dari tunjangan, BPJS, dan tunjangan keluarga
+        let tunjangan = 0.15 * gajiPokok; // 15% dari Gaji Pokok
+
+        let bpjs = 0.10 * gajiPokok; // 10% dari Gaji Pokok
+
+        let tunjanganKeluarga = (status == "menikah") ? 0.20 * gajiPokok : gajiPokok; // Jika status menikah, maka akan mendapatkan 20% dari gaji pokok
+
+        let totalGaji = gajiPokok + tunjangan + bpjs + tunjanganKeluarga // Menghitung total gaji berdasarkan tunjangan, bpjs, dan tunjangan keluarga
+
+        let formatGaji = totalGaji.toLocaleString() // Mengatur angka dengan koma agar jumlah gaji dapat terbaca dengan jelas.
+
+        // Menggunakan getElementById untuk memasukkan data dari Javascript ke dalam HTML
+        document.getElementById('namaPegawai').innerHTML = namaPegawai;
+        document.getElementById('umur').innerHTML = umur;
+        document.getElementById('posisiJabatan').innerHTML = posisiJabatan;
+        document.getElementById('status').innerHTML = status;
+        document.getElementById('totalGaji').innerHTML = formatGaji;
+
+    </script>
+</body>
+
+</html>
